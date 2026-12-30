@@ -1,0 +1,7 @@
+{
+  "bos_token": "<|im_start|>",
+  "eos_token": "<|im_end|>",
+  "add_bos_token": false,
+  "model_max_length": 131072,
+  "chat_template": "{%- if tools -%}<|im_start|>system\nYou may call these tools: {{ tools | tojson }}<|im_end|>\n{%- endif -%}{%- for message in messages -%}{%- if message['role'] == 'tool' -%}<|im_start|>tool\n{{ message['content'] }}<|im_end|>\n{%- else -%}<|im_start|>{{ message['role'] }}\n{{ message['content'] }}{%- if message.get('tool_calls') -%}{{ message['tool_calls'] | tojson }}{%- endif -%}<|im_end|>\n{%- endif -%}{%- endfor -%}{%- if add_generation_prompt -%}<|im_start|>assistant\n{%- endif -%}"
+}
